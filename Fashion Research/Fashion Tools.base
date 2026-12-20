@@ -1,0 +1,83 @@
+filters:
+  and:
+    - file.inFolder("Fashion Research/Tools")
+    - file.ext == "md"
+    - note.type == "fashion-tool"
+properties:
+  file.name:
+    displayName: Tool
+  note.stage:
+    displayName: Stage
+  note.use_case:
+    displayName: Use for Archive
+  note.inputs:
+    displayName: Start with
+  note.outputs:
+    displayName: Deliverables
+  note.caution:
+    displayName: Check before adopting
+  note.pricing:
+    displayName: Price or trial
+  note.test:
+    displayName: First test
+  note.source_type:
+    displayName: Evidence
+  note.source:
+    displayName: Original page
+  note.checked:
+    displayName: Last reviewed
+views:
+  - type: table
+    name: Compare tools
+    order:
+      - file.name
+      - stage
+      - use_case
+      - pricing
+      - caution
+    sort:
+      - property: stage
+        direction: ASC
+      - property: file.name
+        direction: ASC
+    rowHeight: tall
+    columnSize:
+      file.name: 145
+      note.stage: 127
+      note.use_case: 225
+      note.pricing: 190
+      note.caution: 230
+  - type: table
+    name: Plan a trial
+    order:
+      - file.name
+      - inputs
+      - outputs
+      - test
+      - caution
+    sort:
+      - property: file.name
+        direction: ASC
+    rowHeight: tall
+    columnSize:
+      file.name: 145
+      note.inputs: 180
+      note.outputs: 200
+      note.test: 232
+      note.caution: 220
+  - type: table
+    name: Check sources
+    order:
+      - file.name
+      - source_type
+      - checked
+      - source
+    sort:
+      - property: file.name
+        direction: ASC
+    rowHeight: medium
+    columnSize:
+      file.name: 145
+      note.source_type: 210
+      note.checked: 152
+      note.source: 400
